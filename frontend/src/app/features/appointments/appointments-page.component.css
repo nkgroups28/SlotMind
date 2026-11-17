@@ -1,0 +1,70 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.page-eyebrow {
+  margin: 0 0 7px;
+  color: #168b82;
+  font-size: 0.65rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+
+.management-heading h1 {
+  margin: 0;
+  color: #193a47;
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  letter-spacing: -0.05em;
+}
+
+.management-heading p:not(.page-eyebrow) {
+  margin: 7px 0 0;
+  color: #788b93;
+  font-size: 0.82rem;
+}
+
+.page-filter {
+  display: grid;
+  min-width: 190px;
+  gap: 6px;
+  color: #637780;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.page-filter select {
+  min-height: 39px;
+  padding: 0 12px;
+  border: 1px solid #dfe8eb;
+  border-radius: 7px;
+  background: #fff;
+  color: #38525d;
+  font: inherit;
+}
+
+.result-count {
+  color: #6f858e;
+  font-size: 0.75rem;
+}
+
+.identifier-cell {
+  color: #627780;
+  font-variant-numeric: tabular-nums;
+}
+
+.primary-cell {
+  color: #294550;
+  font-weight: 650;
+}
+
+.suggestion-panel-row td {
+  padding-top: 0;
+  background: #f8fbfc;
+}
+
+@media (max-width: 600px) {
+  .page-filter {
+    width: 100%;
+  }
+}

@@ -1,0 +1,149 @@
+:host {
+  display: block;
+}
+
+.appointments-panel {
+  overflow: hidden;
+  border: 1px solid #e5edef;
+  border-radius: 13px;
+  background: #fff;
+}
+
+.panel-heading {
+  display: flex;
+  min-height: 108px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 20px 24px;
+  border-bottom: 1px solid #edf1f2;
+}
+
+.section-eyebrow {
+  margin: 0 0 6px;
+  color: #188d83;
+  font-size: 0.64rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+}
+
+h2 {
+  margin: 0;
+  color: #193a47;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.panel-description {
+  margin: 6px 0 0;
+  color: #84949b;
+  font-size: 0.77rem;
+}
+
+.filter-control {
+  display: grid;
+  gap: 6px;
+  color: #637780;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.filter-control select {
+  min-width: 175px;
+  min-height: 38px;
+  padding: 0 34px 0 11px;
+  border: 1px solid #dfe8eb;
+  border-radius: 7px;
+  background: #fff;
+  color: #38525d;
+  font: inherit;
+  font-size: 0.77rem;
+}
+
+.filter-control select:focus-visible,
+.retry-button:focus-visible {
+  outline: 3px solid rgb(24 141 131 / 25%);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+thead {
+  background: #f8fafb;
+}
+
+th,
+td {
+  padding: 0 14px;
+  text-align: left;
+}
+
+th {
+  height: 42px;
+  color: #809198;
+  font-size: 0.65rem;
+  font-weight: 650;
+}
+
+th:first-child,
+td:first-child {
+  padding-left: 24px;
+}
+
+th:last-child,
+td:last-child {
+  padding-right: 24px;
+}
+
+td {
+  height: 62px;
+  border-top: 1px solid #eff3f4;
+  color: #455e68;
+  font-size: 0.76rem;
+}
+
+.patient-name,
+.provider-name {
+  color: #294550;
+  font-weight: 620;
+}
+
+.appointment-time {
+  color: #627780;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+    padding: 19px 18px;
+  }
+
+  .filter-control {
+    width: 100%;
+  }
+
+  .filter-control select {
+    width: 100%;
+  }
+
+  table {
+    min-width: 790px;
+  }
+
+  th:first-child,
+  td:first-child {
+    padding-left: 18px;
+  }
+}

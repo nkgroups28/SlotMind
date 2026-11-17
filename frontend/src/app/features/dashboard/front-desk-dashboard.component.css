@@ -1,0 +1,150 @@
+:host {
+  --color-ink: #193a47;
+  --color-muted: #788b93;
+  --color-teal: #168b82;
+  display: block;
+  min-height: 100vh;
+  background: #f5f8f9;
+  color: var(--color-ink);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dashboard-layout {
+  display: grid;
+  min-height: 100vh;
+  min-width: 0;
+  width: 100%;
+  grid-template-columns: 238px minmax(0, 1fr);
+}
+
+.dashboard-main {
+  min-width: 0;
+}
+
+.dashboard-content {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1500px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 33px 38px 48px;
+}
+
+.welcome-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 0 0 25px;
+}
+
+.welcome-eyebrow {
+  margin: 0 0 8px;
+  color: var(--color-teal);
+  font-size: 0.64rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+}
+
+h1 {
+  margin: 0;
+  color: #193a47;
+  font-size: clamp(1.45rem, 2.3vw, 1.9rem);
+  font-weight: 690;
+  letter-spacing: -0.055em;
+}
+
+.welcome-description {
+  margin: 8px 0 0;
+  color: var(--color-muted);
+  font-size: 0.82rem;
+}
+
+.data-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  border: 1px solid #dcece7;
+  border-radius: 20px;
+  background: #f2faf7;
+  color: #4a8272;
+  font-size: 0.7rem;
+  font-weight: 630;
+  white-space: nowrap;
+}
+
+.data-source-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #37a984;
+  box-shadow: 0 0 0 3px #e0f2eb;
+}
+
+.appointments-region {
+  margin-top: 24px;
+}
+
+.resource-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 12px;
+  padding: 11px 14px;
+  border: 1px solid #f0d7d2;
+  border-radius: 8px;
+  background: #fff8f6;
+  color: #914b40;
+  font-size: 0.75rem;
+}
+
+.resource-error button {
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  border: 1px solid #e7c7c1;
+  border-radius: 6px;
+  background: #fff;
+  color: #914b40;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+}
+
+@media (max-width: 900px) {
+  .dashboard-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-content {
+    padding: 27px 24px 42px;
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-content {
+    padding: 23px 15px 32px;
+  }
+
+  .welcome-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 19px;
+  }
+
+  .welcome-description {
+    max-width: 34ch;
+    line-height: 1.5;
+  }
+
+  .appointments-region {
+    margin-top: 18px;
+  }
+
+  .resource-error {
+    align-items: flex-start;
+  }
+}

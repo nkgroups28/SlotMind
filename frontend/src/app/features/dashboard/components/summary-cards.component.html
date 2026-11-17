@@ -1,0 +1,61 @@
+<section class="summary-grid" aria-label="Clinic summary">
+  <article class="summary-card" id="appointments-summary">
+    <div class="card-topline">
+      <span class="card-label">Total appointments</span>
+      <span class="metric-icon appointments-icon" aria-hidden="true">A</span>
+    </div>
+    @if (appointmentsLoading) {
+      <span class="metric-loading" role="status">Loading</span>
+    } @else if (totalAppointments !== null) {
+      <strong class="metric-value">{{ totalAppointments }}</strong>
+    } @else {
+      <strong class="metric-value metric-unavailable" aria-label="Unavailable">—</strong>
+    }
+    <span class="card-caption">Appointments in the schedule</span>
+  </article>
+
+  <article class="summary-card summary-card-pending">
+    <div class="card-topline">
+      <span class="card-label">Rescheduling pending</span>
+      <span class="metric-icon pending-icon" aria-hidden="true">↗</span>
+    </div>
+    @if (appointmentsLoading) {
+      <span class="metric-loading" role="status">Loading</span>
+    } @else if (pendingAppointments !== null) {
+      <strong class="metric-value">{{ pendingAppointments }}</strong>
+    } @else {
+      <strong class="metric-value metric-unavailable" aria-label="Unavailable">—</strong>
+    }
+    <span class="card-caption">Appointments needing attention</span>
+  </article>
+
+  <article class="summary-card" id="providers">
+    <div class="card-topline">
+      <span class="card-label">Available providers</span>
+      <span class="metric-icon providers-icon" aria-hidden="true">+</span>
+    </div>
+    @if (providersLoading) {
+      <span class="metric-loading" role="status">Loading</span>
+    } @else if (availableProviders !== null) {
+      <strong class="metric-value">{{ availableProviders }}</strong>
+    } @else {
+      <strong class="metric-value metric-unavailable" aria-label="Unavailable">—</strong>
+    }
+    <span class="card-caption">Ready to see patients</span>
+  </article>
+
+  <article class="summary-card" id="slots">
+    <div class="card-topline">
+      <span class="card-label">Open slots</span>
+      <span class="metric-icon slots-icon" aria-hidden="true">◷</span>
+    </div>
+    @if (slotsLoading) {
+      <span class="metric-loading" role="status">Loading</span>
+    } @else if (openSlots !== null) {
+      <strong class="metric-value">{{ openSlots }}</strong>
+    } @else {
+      <strong class="metric-value metric-unavailable" aria-label="Unavailable">—</strong>
+    }
+    <span class="card-caption">Available appointment times</span>
+  </article>
+</section>

@@ -1,0 +1,91 @@
+:host {
+  display: block;
+  background: #fff;
+}
+
+.topbar {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  gap: 18px;
+  padding: 0 38px;
+  border-bottom: 1px solid #e8eef0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #173a49;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 10px;
+  background: #e5f5f2;
+  color: #078b81;
+}
+
+.brand-mark svg {
+  width: 23px;
+  height: 23px;
+}
+
+.brand-name {
+  font-size: 1.08rem;
+  font-weight: 760;
+  letter-spacing: -0.035em;
+}
+
+.header-divider {
+  width: 1px;
+  height: 25px;
+  background: #e3eaed;
+}
+
+.workspace-label {
+  color: #526a75;
+  font-size: 0.88rem;
+  font-weight: 620;
+}
+
+.header-spacer {
+  flex: 1;
+}
+
+.connection-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #6b7f88;
+  font-size: 0.78rem;
+}
+
+.connection-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #31a77d;
+  box-shadow: 0 0 0 3px #e7f5ef;
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    min-height: 64px;
+    gap: 12px;
+    padding: 0 18px;
+  }
+
+  .connection-label {
+    font-size: 0;
+  }
+
+  .connection-dot {
+    width: 8px;
+    height: 8px;
+  }
+}

@@ -1,0 +1,97 @@
+<div class="management-layout">
+  <app-dashboard-sidebar></app-dashboard-sidebar>
+  <div class="management-main">
+    <app-dashboard-header></app-dashboard-header>
+    <main class="management-content">
+      <header class="management-heading">
+        <div>
+          <p class="page-eyebrow">SCHEDULE CAPACITY</p>
+          <h1>Slots</h1>
+          <p>Review appointment times and cancel unavailable slots.</p>
+        </div>
+      </header>
+
+      @if (successMessage) {
+        <p class="success-feedback" role="status">{{ successMessage }}</p>
+      }
+      @if (actionError) {
+        <p class="error-feedback" role="alert">{{ actionError }}</p>
+      }
+
+      <section class="management-card" aria-label="Appointment slot list">
+        <div class="management-card-heading">
+          <div>
+            <h2>Appointment slots</h2>
+            <p>Provider, time, duration, and availability</p>
+          </div>
+          @if (!loading && !loadError) {
+            <span class="result-count">{{ slots.length }} slots</span>
+          }
+        </div>
+
+        @if (loadError) {
+          <div class="data-state error-state" role="alert">
+            <strong>Slots couldn’t be loaded</strong>
+            <p>{{ loadError }}</p>
+            <button type="button" class="retry-button" (click)="loadSlots()">Try again</button>
+          </div>
+        } @else if (loading) {
+          <div class="data-state loading-state" role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            Loading slots…
+          </div>
+        } @else if (slots.length === 0) {
+          <div class="data-state empty-state" role="status">
+            <strong>No slots found</strong>
+            <p>Appointment slots from your clinic will appear here.</p>
+          </div>
+        } @else {
+          <div class="data-table-scroll">
+            <table class="management-table">
+              <thead>
+                <tr>
+                  <th scope="col">Slot ID</th>
+                  <th scope="col">Provider ID</th>
+                  <th scope="col">Start time</th>
+                  <th scope="col">Duration</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (slot of slots; track slot.id) {
+                  <tr>
+                    <td class="identifier-cell">{{ slot.id }}</td>
+                    <td class="identifier-cell">{{ slot.providerId }}</td>
+                    <td>
+                      <time [attr.datetime]="slot.startTime">
+                        {{ slot.startTime | date: 'MMM d, y · h:mm a' }}
+                      </time>
+                    </td>
+                    <td>{{ slot.durationMinutes }} min</td>
+                    <td>
+                      <span class="status-badge" [ngClass]="statusClass(slot.status)">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        {{ formatEnum(slot.status) }}
+                      </span>
+                    </td>
+                    <td>
+                      <button
+                        class="cancel-button"
+                        type="button"
+                        [disabled]="slot.status === 'CANCELLED' || cancellingSlotId !== null"
+                        (click)="cancelSlot(slot)"
+                      >
+                        {{ cancellingSlotId === slot.id ? 'Cancelling…' : 'Cancel slot' }}
+                      </button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </section>
+    </main>
+  </div>
+</div>

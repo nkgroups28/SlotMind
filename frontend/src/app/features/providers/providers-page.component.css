@@ -1,0 +1,55 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.page-eyebrow {
+  margin: 0 0 7px;
+  color: #168b82;
+  font-size: 0.65rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+
+.management-heading h1 {
+  margin: 0;
+  color: #193a47;
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  letter-spacing: -0.05em;
+}
+
+.management-heading p:not(.page-eyebrow) {
+  margin: 7px 0 0;
+  color: #788b93;
+  font-size: 0.82rem;
+}
+
+.status-select {
+  min-width: 130px;
+  min-height: 34px;
+  padding: 0 9px;
+  border: 1px solid #dfe8eb;
+  border-radius: 6px;
+  background: #fff;
+  color: #38525d;
+  font: inherit;
+  font-size: 0.75rem;
+  text-transform: capitalize;
+}
+
+.status-select:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.row-loading {
+  margin-left: 8px;
+  color: #788b93;
+  font-size: 0.7rem;
+}
+
+@media (max-width: 600px) {
+  .status-select {
+    min-width: 118px;
+  }
+}

@@ -1,0 +1,53 @@
+<div class="dashboard-layout" id="dashboard">
+  <app-dashboard-sidebar></app-dashboard-sidebar>
+  <div class="dashboard-main">
+    <app-dashboard-header></app-dashboard-header>
+    <main class="dashboard-content">
+      <section class="welcome-row" aria-labelledby="dashboard-title">
+        <div>
+          <p class="welcome-eyebrow">CLINIC OVERVIEW</p>
+          <h1 id="dashboard-title">Good day, Front Desk</h1>
+          <p class="welcome-description">A clear view of your clinic schedule and care team.</p>
+        </div>
+        <div class="data-source">
+          <span class="data-source-dot" aria-hidden="true"></span>
+          Schedule overview
+        </div>
+      </section>
+
+      <app-summary-cards
+        [totalAppointments]="totalAppointments"
+        [pendingAppointments]="pendingAppointments"
+        [availableProviders]="availableProviders"
+        [openSlots]="openSlots"
+        [appointmentsLoading]="appointmentsLoading"
+        [providersLoading]="providersLoading"
+        [slotsLoading]="slotsLoading"
+      ></app-summary-cards>
+
+      @if (providersError) {
+        <div class="resource-error" role="alert">
+          <span><strong>Providers:</strong> {{ providersError }}</span>
+          <button type="button" (click)="loadProviders()">Retry</button>
+        </div>
+      }
+      @if (slotsError) {
+        <div class="resource-error" role="alert">
+          <span><strong>Slots:</strong> {{ slotsError }}</span>
+          <button type="button" (click)="loadSlots()">Retry</button>
+        </div>
+      }
+
+      <section class="appointments-region" id="appointments">
+        <app-appointments-table
+          [appointments]="appointments"
+          [selectedStatus]="selectedStatus"
+          [loading]="appointmentsLoading"
+          [error]="appointmentsError"
+          (statusFilterChange)="selectedStatus = $event"
+          (retry)="loadAppointments()"
+        ></app-appointments-table>
+      </section>
+    </main>
+  </div>
+</div>

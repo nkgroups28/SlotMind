@@ -1,0 +1,113 @@
+<div class="management-layout">
+  <app-dashboard-sidebar></app-dashboard-sidebar>
+  <div class="management-main">
+    <app-dashboard-header></app-dashboard-header>
+    <main class="management-content">
+      <header class="management-heading">
+        <div>
+          <p class="page-eyebrow">SCHEDULE</p>
+          <h1>Appointments</h1>
+          <p>Review and filter appointments across your clinic.</p>
+        </div>
+        <label class="page-filter">
+          <span>Status</span>
+          <select [value]="selectedStatus" (change)="onStatusChange($event)">
+            <option value="ALL">All statuses</option>
+            <option value="CONFIRMED">Confirmed</option>
+            <option value="RESCHEDULE_PENDING">Reschedule pending</option>
+            <option value="RESCHEDULED">Rescheduled</option>
+            <option value="COMPLETED">Completed</option>
+          </select>
+        </label>
+      </header>
+
+      @if (slotsRefreshMessage) {
+      <p class="success-feedback" role="status">{{ slotsRefreshMessage }}</p>
+      }
+      @if (slotsRefreshError) {
+      <p class="error-feedback" role="alert">{{ slotsRefreshError }}</p>
+      }
+
+      <section class="management-card" aria-label="Appointments list">
+        <div class="management-card-heading">
+          <div>
+            <h2>Clinic appointments</h2>
+            <p>Patient, provider, and scheduled slot details</p>
+          </div>
+          @if (!loading && !error) {
+            <span class="result-count">{{ appointments.length }} results</span>
+          }
+        </div>
+
+        @if (error) {
+          <div class="data-state error-state" role="alert">
+            <strong>Appointments couldn’t be loaded</strong>
+            <p>{{ error }}</p>
+            <button type="button" class="retry-button" (click)="loadAppointments()">Try again</button>
+          </div>
+        } @else if (loading) {
+          <div class="data-state loading-state" role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            Loading appointments…
+          </div>
+        } @else if (appointments.length === 0) {
+          <div class="data-state empty-state" role="status">
+            <strong>No appointments found</strong>
+            <p>There are no appointments for the selected status.</p>
+          </div>
+        } @else {
+          @if (successMessage) {
+            <p class="success-feedback" role="status">{{ successMessage }}</p>
+          }
+          <div class="data-table-scroll">
+            <table class="management-table">
+              <thead>
+                <tr>
+                  <th scope="col">Patient</th>
+                  <th scope="col">Appointment type</th>
+                  <th scope="col">Provider</th>
+                  <th scope="col">Slot</th>
+                  <th scope="col">Appointment time</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (appointment of appointments; track appointment.id) {
+                  <tr>
+                    <td class="primary-cell">{{ appointment.patientName }}</td>
+                    <td>
+                      <span class="type-badge" [class.type-urgent]="appointment.appointmentType === 'URGENT'">
+                        {{ formatEnum(appointment.appointmentType) }}
+                      </span>
+                    </td>
+                    <td>{{ appointment.providerName }}</td>
+                    <td class="identifier-cell">{{ appointment.slotId }}</td>
+                    <td>
+                      <time [attr.datetime]="appointment.startTime">
+                        {{ appointment.startTime | date: 'MMM d, y · h:mm a' }}
+                      </time>
+                    </td>
+                    <td>
+                      <span class="status-badge" [ngClass]="statusClass(appointment.status)">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        {{ formatEnum(appointment.status) }}
+                      </span>
+                    </td>
+                  </tr>
+                  <tr class="suggestion-panel-row">
+                    <td colspan="6">
+                      <app-appointment-suggestion-panel
+                        [appointment]="appointment"
+                        (decisionCompleted)="onSuggestionDecision($event)"
+                      ></app-appointment-suggestion-panel>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </section>
+    </main>
+  </div>
+</div>

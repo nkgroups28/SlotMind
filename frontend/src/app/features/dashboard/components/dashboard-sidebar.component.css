@@ -1,0 +1,138 @@
+:host {
+  display: block;
+  min-width: 0;
+  background: #102b3a;
+  color: #d3e2e8;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  padding: 34px 18px 22px;
+}
+
+.sidebar-label {
+  padding: 0 12px;
+  color: #8097a4;
+  font-size: 0.66rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+}
+
+.navigation {
+  display: grid;
+  gap: 7px;
+  margin-top: 20px;
+}
+
+.navigation-link {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 13px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: #bdcdd5;
+  font-size: 0.88rem;
+  font-weight: 550;
+  text-decoration: none;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.navigation-link:hover {
+  background: #183949;
+  color: #fff;
+}
+
+.navigation-link-active {
+  border-color: #235163;
+  background: #1b4352;
+  color: #fff;
+}
+
+.navigation-icon {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  color: #96b4bf;
+}
+
+.navigation-link-active .navigation-icon {
+  color: #65d0bf;
+}
+
+.icon-providers,
+.icon-slots {
+  border-radius: 50%;
+}
+
+.sidebar-footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: auto;
+  padding: 14px 12px 0;
+  color: #91a9b5;
+  font-size: 0.77rem;
+}
+
+.online-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5bc4a7;
+  box-shadow: 0 0 0 3px rgb(91 196 167 / 13%);
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    min-height: auto;
+    padding: 14px 18px;
+  }
+
+  .sidebar-label,
+  .sidebar-footer {
+    display: none;
+  }
+
+  .navigation {
+    display: flex;
+    gap: 5px;
+    justify-content: space-between;
+    margin: 0;
+  }
+
+  .navigation-link {
+    min-height: 42px;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 12px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 520px) {
+  .sidebar {
+    padding: 10px 12px;
+  }
+
+  .navigation {
+    gap: 3px;
+    overflow-x: auto;
+  }
+
+  .navigation-link {
+    min-height: 40px;
+    flex: 0 0 auto;
+    gap: 7px;
+    padding: 0 9px;
+    font-size: 0.78rem;
+  }
+}

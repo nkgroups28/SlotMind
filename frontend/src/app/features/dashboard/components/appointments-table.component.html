@@ -1,0 +1,92 @@
+<section class="appointments-panel" aria-labelledby="appointments-title">
+  <div class="panel-heading">
+    <div>
+      <p class="section-eyebrow">SCHEDULE</p>
+      <h2 id="appointments-title">Appointments</h2>
+      <p class="panel-description">Review patient visits and current scheduling status.</p>
+    </div>
+    <label class="filter-control">
+      <span>Filter by status</span>
+      <select [value]="selectedStatus" (change)="onStatusChange($event)">
+        <option value="ALL">All statuses</option>
+        <option value="CONFIRMED">Confirmed</option>
+        <option value="RESCHEDULE_PENDING">Reschedule pending</option>
+        <option value="RESCHEDULED">Rescheduled</option>
+        <option value="COMPLETED">Completed</option>
+      </select>
+    </label>
+  </div>
+
+  @if (error) {
+    <div class="table-state error-state" role="alert">
+      <span class="state-symbol" aria-hidden="true">!</span>
+      <div class="state-copy">
+        <strong>Appointments couldn’t be loaded</strong>
+        <p>{{ error }}</p>
+        <button class="retry-button" type="button" (click)="retry.emit()">Try again</button>
+      </div>
+    </div>
+  } @else if (loading) {
+    <div class="table-state loading-state" role="status" aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Loading appointments…</span>
+    </div>
+  } @else if (filteredAppointments.length === 0) {
+    <div class="table-state empty-state" role="status">
+      <span class="empty-calendar" aria-hidden="true">□</span>
+      <strong>{{ selectedStatus === 'ALL' ? 'No appointments yet' : 'No matching appointments' }}</strong>
+      <p>
+        {{ selectedStatus === 'ALL'
+          ? 'Appointments from your clinic schedule will appear here.'
+          : 'Try a different status filter to see more appointments.' }}
+      </p>
+    </div>
+  } @else {
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Patient</th>
+            <th scope="col">Appointment type</th>
+            <th scope="col">Provider</th>
+            <th scope="col">Appointment time</th>
+            <th scope="col">Status</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (appointment of filteredAppointments; track appointment.id) {
+            <tr>
+              <td>
+                <span class="patient-name">{{ appointment.patientName }}</span>
+              </td>
+              <td>
+                <span
+                  class="type-badge"
+                  [class.type-urgent]="appointment.appointmentType === 'URGENT'"
+                >
+                  {{ formatEnum(appointment.appointmentType) }}
+                </span>
+              </td>
+              <td>
+                <span class="provider-name">{{ appointment.providerName }}</span>
+              </td>
+              <td>
+                <time class="appointment-time" [attr.datetime]="appointment.startTime">
+                  {{ appointment.startTime | date: 'MMM d, y · h:mm a' }}
+                </time>
+              </td>
+              <td>
+                <span class="status-badge" [ngClass]="statusClass(appointment.status)">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  {{ formatEnum(appointment.status) }}
+                </span>
+              </td>
+              <td><span class="action-placeholder" aria-label="No actions available">—</span></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

@@ -1,0 +1,49 @@
+<aside class="sidebar" aria-label="Main navigation">
+  <div class="sidebar-label">WORKSPACE</div>
+  <nav class="navigation">
+    <a
+      class="navigation-link"
+      routerLink="/dashboard"
+      routerLinkActive="navigation-link-active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      ariaCurrentWhenActive="page"
+    >
+      <span class="navigation-icon icon-dashboard" aria-hidden="true"></span>
+      <span>Dashboard</span>
+    </a>
+    <a
+      class="navigation-link"
+      routerLink="/appointments"
+      routerLinkActive="navigation-link-active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      ariaCurrentWhenActive="page"
+    >
+      <span class="navigation-icon icon-appointments" aria-hidden="true"></span>
+      <span>Appointments</span>
+    </a>
+    <a
+      class="navigation-link"
+      routerLink="/providers"
+      routerLinkActive="navigation-link-active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      ariaCurrentWhenActive="page"
+    >
+      <span class="navigation-icon icon-providers" aria-hidden="true"></span>
+      <span>Providers</span>
+    </a>
+    <a
+      class="navigation-link"
+      routerLink="/slots"
+      routerLinkActive="navigation-link-active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      ariaCurrentWhenActive="page"
+    >
+      <span class="navigation-icon icon-slots" aria-hidden="true"></span>
+      <span>Slots</span>
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <span class="online-indicator" aria-hidden="true"></span>
+    <span>Clinic operations</span>
+  </div>
+</aside>

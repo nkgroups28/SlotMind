@@ -1,0 +1,95 @@
+<div class="management-layout">
+  <app-dashboard-sidebar></app-dashboard-sidebar>
+  <div class="management-main">
+    <app-dashboard-header></app-dashboard-header>
+    <main class="management-content">
+      <header class="management-heading">
+        <div>
+          <p class="page-eyebrow">CARE TEAM</p>
+          <h1>Providers</h1>
+          <p>Review provider availability and update their current status.</p>
+        </div>
+      </header>
+
+      @if (successMessage) {
+        <p class="success-feedback" role="status">{{ successMessage }}</p>
+      }
+      @if (actionError) {
+        <p class="error-feedback" role="alert">{{ actionError }}</p>
+      }
+
+      <section class="management-card" aria-label="Provider list">
+        <div class="management-card-heading">
+          <div>
+            <h2>Clinic providers</h2>
+            <p>Name, specialty, and availability</p>
+          </div>
+          @if (!loading && !loadError) {
+            <span class="result-count">{{ providers.length }} providers</span>
+          }
+        </div>
+
+        @if (loadError) {
+          <div class="data-state error-state" role="alert">
+            <strong>Providers couldn’t be loaded</strong>
+            <p>{{ loadError }}</p>
+            <button type="button" class="retry-button" (click)="loadProviders()">Try again</button>
+          </div>
+        } @else if (loading) {
+          <div class="data-state loading-state" role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            Loading providers…
+          </div>
+        } @else if (providers.length === 0) {
+          <div class="data-state empty-state" role="status">
+            <strong>No providers found</strong>
+            <p>Provider records from your clinic will appear here.</p>
+          </div>
+        } @else {
+          <div class="data-table-scroll">
+            <table class="management-table">
+              <thead>
+                <tr>
+                  <th scope="col">Provider</th>
+                  <th scope="col">Specialty</th>
+                  <th scope="col">Current status</th>
+                  <th scope="col">Update status</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (provider of providers; track provider.id) {
+                  <tr>
+                    <td class="primary-cell">{{ provider.name }}</td>
+                    <td>{{ formatEnum(provider.specialty) }}</td>
+                    <td>
+                      <span class="status-badge" [ngClass]="statusClass(provider.status)">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        {{ formatEnum(provider.status) }}
+                      </span>
+                    </td>
+                    <td>
+                      <select
+                        class="status-select"
+                        [value]="provider.status"
+                        [disabled]="updatingProviderId !== null"
+                        [attr.aria-label]="'Change status for ' + provider.name"
+                        (change)="changeProviderStatus(provider, $event)"
+                      >
+                        @for (status of statuses; track status) {
+                          <option [value]="status">{{ formatEnum(status) }}</option>
+                        }
+                      </select>
+                      @if (updatingProviderId === provider.id) {
+                        <span class="row-loading" role="status">Saving…</span>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </section>
+    </main>
+  </div>
+</div>

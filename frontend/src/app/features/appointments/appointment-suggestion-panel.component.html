@@ -1,0 +1,162 @@
+<section class="suggestion-disclosure" aria-label="Appointment rescheduling suggestions">
+  <button
+    type="button"
+    class="suggestion-toggle"
+    [attr.aria-expanded]="expanded"
+    (click)="toggleExpanded()"
+  >
+    <span class="toggle-title">AI rescheduling suggestions</span>
+    @if (suggestionsLoaded && suggestions.length > 0) {
+      <span class="suggestion-count">{{ suggestions.length }}</span>
+    }
+    <span class="toggle-action">{{ expanded ? 'Hide' : 'Review' }}</span>
+  </button>
+
+  @if (expanded) {
+    <div class="suggestion-content">
+      <div class="suggestion-toolbar">
+        <p>AI suggestions require front-desk approval before any change is made.</p>
+        <div class="suggestion-toolbar-actions">
+          @if (appointment.status === 'CONFIRMED') {
+            <button
+              type="button"
+              class="generate-button"
+              [disabled]="!canGenerateSuggestion"
+              (click)="generateSuggestion()"
+            >
+              @if (generating) {
+                <span class="spinner" aria-hidden="true"></span>
+                Requesting…
+              } @else if (polling) {
+                <span class="spinner" aria-hidden="true"></span>
+                Generating…
+              } @else {
+                Generate suggestion
+              }
+            </button>
+          }
+          <button
+            type="button"
+            class="refresh-button"
+            [disabled]="suggestionsLoading || polling || generating"
+            (click)="refreshSuggestions()"
+          >
+            Refresh
+          </button>
+        </div>
+      </div>
+
+      @if (generationError) {
+        <div class="panel-message error-message" role="alert">
+          Suggestion generation failed: {{ generationError }}
+        </div>
+      }
+      @if (pollingError) {
+        <div class="panel-message error-message" role="alert">
+          Unable to check for a new suggestion: {{ pollingError }}
+        </div>
+      }
+      @if (suggestionsError) {
+        <div class="panel-message error-message" role="alert">
+          Suggestions could not be loaded: {{ suggestionsError }}
+        </div>
+      }
+      @if (actionError) {
+        <div class="panel-message error-message" role="alert">
+          Suggestion action failed: {{ actionError }}
+        </div>
+      }
+      @if (actionSuccess) {
+        <div class="panel-message success-message" role="status">{{ actionSuccess }}</div>
+      }
+      @if (generationMessage) {
+        <div class="panel-message info-message" role="status" aria-live="polite">
+          @if (polling) {
+            <span class="spinner" aria-hidden="true"></span>
+          }
+          {{ generationMessage }}
+        </div>
+      }
+      @if (pollTimedOut) {
+        <div class="panel-message timeout-message" role="status">
+          No new suggestion appeared within one minute. Refresh suggestions or try again.
+        </div>
+      }
+      @if (suggestionsLoading) {
+        <div class="suggestion-state" role="status" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          Loading suggestions…
+        </div>
+      } @else if (suggestionsLoaded && suggestions.length === 0 && !suggestionsError && !polling) {
+        <div class="suggestion-state suggestion-empty" role="status">
+          <strong>No suggestions yet</strong>
+          <span>Generate a suggestion for this confirmed appointment when needed.</span>
+        </div>
+      }
+
+      @for (suggestion of suggestions; track suggestion.id) {
+        <article class="suggestion-card" [class.pending-card]="suggestion.status === 'PENDING'">
+          <header class="suggestion-card-header">
+            <div class="suggestion-title">
+              <span class="status-indicator" [ngClass]="statusClass(suggestion.status)">
+                {{ formatEnum(suggestion.status) }}
+              </span>
+              <span class="trigger-reason">{{ formatEnum(suggestion.triggerReason) }}</span>
+            </div>
+            @if (suggestion.status === 'PENDING') {
+              <span class="approval-label">Needs your review</span>
+            }
+          </header>
+
+          <div class="confidence-block">
+            <div class="confidence-label">
+              <span>AI confidence</span>
+              <strong>{{ confidencePercentage(suggestion.confidence) }}%</strong>
+            </div>
+            <div class="confidence-track" aria-hidden="true">
+              <span [style.width.%]="confidenceBarWidth(suggestion.confidence)"></span>
+            </div>
+          </div>
+
+          <dl class="suggestion-details">
+            <div>
+              <dt>Recommended slot</dt>
+              <dd class="identifier-value">{{ suggestion.recommendedSlotId }}</dd>
+            </div>
+            @if (suggestion.alternateProviderId) {
+              <div>
+                <dt>Alternate provider</dt>
+                <dd class="identifier-value">{{ suggestion.alternateProviderId }}</dd>
+              </div>
+            }
+            <div class="reasoning-detail">
+              <dt>AI reasoning</dt>
+              <dd>{{ suggestion.reasoning }}</dd>
+            </div>
+          </dl>
+
+          @if (suggestion.status === 'PENDING') {
+            <div class="decision-actions">
+              <button
+                type="button"
+                class="accept-button"
+                [disabled]="processingSuggestionId !== null"
+                (click)="decide(suggestion, 'ACCEPTED')"
+              >
+                {{ processingSuggestionId === suggestion.id ? 'Saving…' : 'Accept suggestion' }}
+              </button>
+              <button
+                type="button"
+                class="reject-button"
+                [disabled]="processingSuggestionId !== null"
+                (click)="decide(suggestion, 'REJECTED')"
+              >
+                Reject
+              </button>
+            </div>
+          }
+        </article>
+      }
+    </div>
+  }
+</section>
